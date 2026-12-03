@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장수램프 영상 인트로, 아웃트로 - 8종</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;overflow:hidden;background:#1e1f24;color:#f2f2f2;font-family:"Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif}
+body{display:grid;grid-template-rows:60px 1fr 104px;height:100vh}
+/* 상단 바 */
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 24px;background:#111215;border-bottom:1px solid #2c2e35}
+.top h1{font-size:21px;font-weight:700;white-space:nowrap}
+.nums{display:flex;gap:6px}
+.nums button{font:inherit;font-size:16px;font-weight:700;width:42px;height:38px;border-radius:8px;border:1px solid #3a3d46;background:#1e1f24;color:#c8c8cc;cursor:pointer}
+.nums button[aria-current=true]{background:#f5a623;border-color:#f5a623;color:#111}
+.nums button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hint{justify-self:end;font-size:14px;color:#a9abb3;white-space:nowrap}
+.hint b{color:#fff}
+.snd{font:inherit;font-size:13px;margin-right:12px;padding:5px 10px;border-radius:6px;border:1px solid #3a3d46;background:#1e1f24;color:#fff;cursor:pointer}
+/* 가운데 영상 */
+.main{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--gap);padding:16px 24px}
+.main{--gap:20px}
+figure{position:relative;flex:none;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+figure video{display:block;width:100%;height:100%}
+.tag{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.72);color:#fff;font-size:15px;font-weight:700;padding:5px 12px;border-radius:6px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:72px;border:0;border-radius:8px;background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}
+.arrow:hover{background:rgba(255,255,255,.18)}
+.arrow.l{left:6px}.arrow.r{right:6px}
+/* 하단 띠 */
+.bot{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:0 24px;background:#111215;border-top:1px solid #2c2e35}
+.name{font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.name .no{color:#f5a623;margin-right:6px}
+.desc{font-size:16px;color:#c8c8cc;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ref{display:flex;align-items:center;gap:12px;max-width:52vw}
+.ref img{height:80px;width:auto;border-radius:6px;border:1px solid #3a3d46;flex:none}
+.ref .t{font-size:14px;color:#c8c8cc;line-height:1.5}
+.ref .t b{color:#fff}
+.kind{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.kind.d{background:#f5a623;color:#111}.kind.a{border:1px solid #8a8d96;color:#c8c8cc}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>장수램프 영상 인트로, 아웃트로 - 8종</h1>
+<nav class="nums" id="nums" aria-label="샘플 번호"></nav>
+<div class="hint"><button id="snd" class="snd" type="button">🔇 소리 켜기</button>각 13초: 인트로 → 본편 → 아웃트로 · <b>← →</b> 키로 이동</div>
+</header>
+<main class="main" id="main">
+<button class="arrow l" id="prev" aria-label="이전">◀</button>
+<figure id="fa"><video id="va" muted loop playsinline autoplay></video><span class="tag" id="ta"></span></figure>
+<figure id="fb"><video id="vb" muted loop playsinline autoplay></video><span class="tag" id="tb"></span></figure>
+<button class="arrow r" id="next" aria-label="다음">▶</button>
+</main>
+<footer class="bot">
+<div><div class="name" id="name"></div><div class="desc" id="desc"></div></div>
+<div class="ref"><img id="rimg" alt="참고 장면"><div class="t" id="rtxt"></div></div>
+</footer>
+<script>
+{
+const S=[
+ ['스포트라이트 이동','빛 원이 글자를 하나씩 옮겨 다니며 비추고 마지막 글자에서 멈춤','c_in2','작업등 편 인트로','빨간 원이 글자를 옮겨 다니며 비추는 장면',1],
+ ['라이트 스윕','가는 빛줄기가 비스듬히 훑고 지나가며 희미한 로고가 드러남','c_in1','작업등 편 인트로','원이 글자 위를 지나가는 움직임을 빛줄기로 변형',0],
+ ['스위치 ON','흐린 로고가 두세 번 깜빡인 뒤 환하게 켜지고 빛이 번짐','c_in2','작업등 편 인트로','원 안 글자만 빛을 받는 표현을 로고 전체로 확장',0],
+ ['글자 순차 등장','로고 글자가 하나씩 아래에서 올라오고 마지막에 작은 빛 점','a_out_3_0','도어벨 편 아웃트로','글자가 하나씩 나타나는 장면',1],
+ ['원형 리빌','흰 화면 가운데서 빛 원이 커지며 본편이 열리고 로고가 남음','a_out_1_4','도어벨 편 아웃트로','화면 중앙의 큰 원을 화면 전환으로 확대',0],
+ ['포커스 인','흐릿하고 크게 보이던 로고가 렌즈 초점이 맞듯 선명해짐','a_out_0_6','도어벨 편 아웃트로','로고가 또렷하게 자리 잡는 마무리를 초점 효과로',0],
+ ['밝기 채움','희미한 로고에 아래에서 위로 빛이 차오르며 밝아짐','a_batt2','도어벨 편 기능 자막','배터리 아이콘이 차오르는 장면 (밝기 조절 기능 연상)',1],
+ ['빛 번짐 플래시','화면이 하얗게 번쩍인 뒤 빛이 걷히며 로고가 남음','a_tr_3_4','도어벨 편 본편 → 아웃트로','흰 화면으로 넘어가는 전환을 빛 번쩍임으로',0]];
+const N=S.length,$=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('nums').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}" title="${esc(s[0])}">${i+1}</button>`).join('');
+let cur=0;
+function fit(){
+  const m=$('main'),cs=getComputedStyle(m);
+  const W=m.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-100, H=m.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const w=Math.floor(Math.min((W-20)/2,H*4/3)), h=Math.floor(w*3/4);
+  for(const f of [$('fa'),$('fb')]){f.style.width=w+'px';f.style.height=h+'px';}
+}
+function play(v,src){if(v.getAttribute('src')!==src){v.src=src;}v.currentTime=0;const p=v.play();if(p)p.catch(()=>{});}
+function show(i){
+  cur=(i+N)%N;const s=S[cur],n=cur+1;
+  play($('va'),`v/jangsu_${n}.mp4`);play($('vb'),`v/wooree_${n}.mp4`);
+  $('ta').textContent=`${n}-A 장수램프`;$('tb').textContent=`${n}-B WOOREE`;
+  $('name').innerHTML=`<span class="no">${n}.</span>${esc(s[0])}`;
+  $('desc').textContent=s[1];
+  $('rimg').src=`ref/${s[2]}.jpg`;
+  $('rtxt').innerHTML=`<b>참고:</b> ${esc(s[3])}<span class="kind ${s[5]?'d':'a'}">${s[5]?'직접 참고':'응용'}</span><br>${esc(s[4])}`;
+  $('nums').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.i===cur)));
+  try{history.replaceState(null,'','#'+n)}catch(e){}
+}
+$('nums').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i);});
+let snd=false;$('snd').onclick=()=>{snd=!snd;$('snd').textContent=snd?'🔊 소리 끄기':'🔇 소리 켜기';$('va').muted=!snd;$('vb').muted=true;};
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(/^[1-8]$/.test(e.key))show(+e.key-1);
+});
+addEventListener('resize',fit);fit();
+const h=parseInt(location.hash.slice(1),10);show(h>=1&&h<=N?h-1:0);
+}
+</script>
+</body>
+</html>
